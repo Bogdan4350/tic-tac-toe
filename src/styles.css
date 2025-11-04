@@ -1,0 +1,138 @@
+/* styles.css - Tic Tac Toe cu fundal compozit și culori rare */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #120a8f, #9a1f1f, #6f00ff, #ffb300); /* fundal compozit cu culori rare */
+}
+
+.game {
+  display: flex;
+  flex-direction: row;
+  background: linear-gradient(145deg, #ffeb3b, #6f00ff, #9a1f1f, #120a8f); /* caseta jocului cu gradient compozit */
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.4);
+}
+
+.game-board {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.board-row {
+  display: flex;
+}
+
+.square {
+  background: #120a8f; /* Albastru ultramarin */
+  border: 2px solid #06054f;
+  font-size: 40px;
+  font-weight: bold;
+  width: 80px;
+  height: 80px;
+  margin: 5px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.square:hover {
+  background-color: #9a1f1f; /* Roșu Kermes */
+}
+
+.square.X {
+  color: #9a1f1f; /* Roșu Kermes */
+  animation: pop 0.4s ease;
+}
+
+.square.O {
+  color: #6f00ff; /* Mov Tyrian */
+  animation: pop 0.4s ease;
+}
+
+@keyframes pop {
+  0% { transform: scale(0); }
+  60% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+.winning-square {
+  background-color: #ffb300; /* Galben Indian */
+  box-shadow: 0 0 25px #ffca28;
+}
+
+.status {
+  margin-bottom: 20px;
+  font-size: 22px;
+  font-weight: bold;
+  text-align: center;
+  color: #6f00ff; /* Mov Tyrian */
+}
+
+button {
+  padding: 10px 18px;
+  font-size: 15px;
+  border-radius: 10px;
+  border: none;
+  background-color: #ffb300; /* Galben Indian */
+  color: #120a8f; /* Albastru ultramarin */
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.2s;
+  margin: 6px 0;
+}
+
+button:hover {
+  background-color: #6f00ff; /* Mov Tyrian */
+  color: #ffb300; /* Galben Indian */
+  transform: scale(1.05);
+}
+
+.game-info {
+  margin-left: 40px;
+  display: flex;
+  flex-direction: column;
+}
+
+.game-info ol {
+  padding-left: 20px;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.game-info li button {
+  width: 220px;
+  text-align: left;
+  background-color: #9a1f1f; /* Roșu Kermes */
+  color: #ffb300; /* Galben Indian */
+}
+
+.game-info li button:hover {
+  background-color: #6f00ff; /* Mov Tyrian */
+  color: #ffb300; /* Galben Indian */
+}
+
+.scoreboard {
+  background: linear-gradient(120deg, #ffb300, #6f00ff, #9a1f1f, #120a8f); /* gradient compozit pentru scor */
+  padding: 15px 20px;
+  border-radius: 12px;
+  font-size: 18px;
+  font-weight: bold;
+  margin-top: 20px;
+  text-align: center;
+  box-shadow: 0 5px 10px rgba(0,0,0,0.3);
+  color: #fff;
+}
